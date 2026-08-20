@@ -1,7 +1,6 @@
 # Rafael Sánchez Saucedo 182712
 
-'''mermaid
-
+```mermaid 
 %%{init: {
   "theme": "base",
   "themeVariables": {
@@ -362,4 +361,6 @@ style INPAY fill:#FF1010,stroke:#CC0000,stroke-width:2px,color:#ffffff
 style OUTPAY fill:#FF1010,stroke:#CC0000,stroke-width:2px,color:#ffffff
 style REC fill:#FF1010,stroke:#CC0000,stroke-width:2px,color:#ffffff
 style FINREP fill:#FF1010,stroke:#CC0000,stroke-width:2px,color:#ffffff
-'''
+
+
+```
