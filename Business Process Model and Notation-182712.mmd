@@ -1,0 +1,36 @@
+block-beta
+    columns 9
+
+    %% Fila 1: Espacio para el arco superior de retorno
+    space:9
+
+    %% Fila 2: Flujo principal perfectamente alineado en horizontal
+    Start(("✉️")) space Timer((("🕒"))) space Task1("Verificar el estado\ndel grupo de trabajo") space Gateway{"¿Grupo de\ntrabajo\ncontinúa\nactivo?"} space Task2("[Enviar]\nEnviar lista\nactual de\nasuntos")
+
+    %% Fila 3: Etiquetas de los eventos y rama "No" debajo del rombo
+    StartLbl["Grupo de\ntrabajo activo"] space TimerLbl["Viernes\n6 PM"] space:3 DownTurn[" "] space EndNode((" ")) space
+
+    %% Fila 4: Documento abajo a la derecha
+    space:7 DataObj["📄 Lista de\nasuntos"] space
+
+    %% Conexiones exactas
+    Start --> Timer
+    Timer --> Task1
+    Task1 --> Gateway
+    Gateway -- "/ Sí" --> Task2
+    Task2 --> Timer
+    Gateway -- "No" --> EndNode
+    DataObj -.-> Task2
+
+    %% Estilos exactos
+    style Start fill:#38cc00,stroke:#000,stroke-width:2px,color:#000
+    style Timer fill:#f5c281,stroke:#000,stroke-width:2px,color:#000
+    style Task1 fill:#ffcd00,stroke:#000,stroke-width:2px,color:#000
+    style Gateway fill:#38cc00,stroke:#000,stroke-width:2px,color:#000
+    style Task2 fill:#ffcd00,stroke:#000,stroke-width:2px,color:#000
+    style EndNode fill:#f27979,stroke:#000,stroke-width:2px,color:#000
+    style DataObj fill:#ffffff,stroke:#000,stroke-width:1.5px,color:#000
+
+    style StartLbl fill:none,stroke:none,color:#fff
+    style TimerLbl fill:none,stroke:none,color:#fff
+    style DownTurn fill:none,stroke:none
